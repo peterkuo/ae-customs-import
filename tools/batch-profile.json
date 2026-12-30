@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AE-CUSTOMS-AMOUNT: Strict AED fils parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "regional": true
+    },
+    "goodsValueField": {
+      "kind": "field",
+      "basis": "Goods value 0.01..5,000,000.00 (ungrouped, non-negative)",
+      "regional": true
+    },
+    "freightField": {
+      "kind": "field",
+      "basis": "International freight 0.00..500,000.00",
+      "regional": true
+    },
+    "insuranceField": {
+      "kind": "field",
+      "basis": "Insurance 0.00..500,000.00",
+      "regional": true
+    },
+    "dutyRateField": {
+      "kind": "field",
+      "basis": "Ad valorem Customs Duty rate 0.00%..50.00% (non-excise goods)",
+      "regional": true
+    },
+    "carrierHandlingField": {
+      "kind": "field",
+      "basis": "Optional private courier handling fee 0.00..50,000.00 AED",
+      "regional": true
+    },
+    "deMinimis1000Boundary": {
+      "kind": "boundary",
+      "basis": "Dubai Customs Notice No. 16/2026 (eff. 2026-08-03) AED 1,000.00 CIF inclusive de minimis cliff (goods + 100.00 freight)",
+      "regional": true
+    },
+    "n05Tier1FeeBoundary": {
+      "kind": "boundary",
+      "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 3,000.00 courier service fee tier boundary (<= 3,000 = AED 0; > 3,000 = AED 10)",
+      "regional": true
+    },
+    "n05Tier2FeeBoundary": {
+      "kind": "boundary",
+      "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 15,000.00 courier service fee tier boundary (<= 15,000 = AED 10; > 15,000 dutiable = AED 40)",
+      "regional": true
+    }
+  }
+}

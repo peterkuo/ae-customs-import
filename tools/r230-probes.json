@@ -1,0 +1,227 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1,200.00",
+      null
+    ],
+    "min": "0",
+    "max": "500000000",
+    "extra": [
+      [
+        "300.00",
+        30000
+      ],
+      [
+        "1000.00",
+        100000
+      ],
+      [
+        "1000.01",
+        100001
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "AE-CUSTOMS-AMOUNT: Strict AED fils parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+  },
+  "fields": {
+    "goodsValueField": {
+      "field": "goodsValue",
+      "outputId": "cifFils",
+      "evaluationDate": "2026-08-15",
+      "valid": [
+        "900.00",
+        100000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "5000000.01",
+          null
+        ],
+        [
+          "1,200.00",
+          null
+        ]
+      ],
+      "basis": "Goods value 0.01..5,000,000.00 (ungrouped, non-negative)"
+    },
+    "freightField": {
+      "field": "freight",
+      "outputId": "cifFils",
+      "evaluationDate": "2026-08-15",
+      "valid": [
+        "100.00",
+        100000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ]
+      ],
+      "basis": "International freight 0.00..500,000.00"
+    },
+    "insuranceField": {
+      "field": "insurance",
+      "outputId": "cifFils",
+      "evaluationDate": "2026-08-15",
+      "valid": [
+        "0.00",
+        100000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.50",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ]
+      ],
+      "basis": "Insurance 0.00..500,000.00"
+    },
+    "dutyRateField": {
+      "field": "dutyRatePct",
+      "outputId": "customsDutyFils",
+      "evaluationDate": "2026-08-15",
+      "valid": [
+        "5.00",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "50.01",
+          null
+        ]
+      ],
+      "basis": "Ad valorem Customs Duty rate 0.00%..50.00% (non-excise goods)"
+    },
+    "carrierHandlingField": {
+      "field": "carrierHandlingAed",
+      "outputId": "totalCarrierFeesFils",
+      "evaluationDate": "2026-08-15",
+      "valid": [
+        "65.00",
+        6500
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "50000.01",
+          null
+        ]
+      ],
+      "basis": "Optional private courier handling fee 0.00..50,000.00 AED"
+    }
+  },
+  "boundaries": {
+    "deMinimis1000Boundary": {
+      "field": "goodsValue",
+      "outputId": "customsDutyFils",
+      "evaluationDate": "2026-08-15",
+      "before": [
+        "899.99",
+        0
+      ],
+      "at": [
+        "900.00",
+        0
+      ],
+      "after": [
+        "900.01",
+        5000
+      ],
+      "basis": "Dubai Customs Notice No. 16/2026 (eff. 2026-08-03) AED 1,000.00 CIF inclusive de minimis cliff (goods + 100.00 freight)"
+    },
+    "n05Tier1FeeBoundary": {
+      "field": "goodsValue",
+      "outputId": "declarationBaseFeeFils",
+      "evaluationDate": "2026-08-15",
+      "before": [
+        "2899.99",
+        0
+      ],
+      "at": [
+        "2900.00",
+        0
+      ],
+      "after": [
+        "2900.01",
+        1000
+      ],
+      "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 3,000.00 courier service fee tier boundary (<= 3,000 = AED 0; > 3,000 = AED 10)"
+    },
+    "n05Tier2FeeBoundary": {
+      "field": "goodsValue",
+      "outputId": "declarationBaseFeeFils",
+      "evaluationDate": "2026-08-15",
+      "before": [
+        "14899.99",
+        1000
+      ],
+      "at": [
+        "14900.00",
+        1000
+      ],
+      "after": [
+        "14900.01",
+        4000
+      ],
+      "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 15,000.00 courier service fee tier boundary (<= 15,000 = AED 10; > 15,000 dutiable = AED 40)"
+    }
+  }
+}

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-region="AE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="UAE 2026 Personal Parcel &amp; E-Commerce Customs Duty (5% / 0% Smartphones HS 851713000000), AED 1,000 Notice 16/2026 &amp; AED 300 Notice 05/2022 De Minimis, 5% Import VAT &amp; Dubai Fees Calculator — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Customs Duty &amp; 5% VAT Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt fils calculator for UAE 2026 personal parcels &amp; e-commerce: AED 1,000 Notice 16/2026 / AED 300 Notice 05/2022 de minimis, 5% GCC tariff, 0% smartphones, 5% UAE Import VAT on CIF + Duty, Dubai courier fee tiers &amp; K&amp;I Dirham.">
+  <title>UAE Customs Duty &amp; 5% VAT (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="AE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M12 12 3 7.5"/><path d="M12 12l9-4.5"/><path d="M12 12v9"/></svg>
+          <strong id="appTitle" data-text="appTitle">UAE Customs Duty &amp; 5% VAT</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">AE · 2026 ICP / Dubai</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language to Arabic (العربية)" data-aria-label="ariaLangToggle" data-text="langToggleLabel">عربي</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help and settings" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Note: The 2026 UAE customs &amp; VAT law window is due for review. Verify current notices on dubaicustoms.gov.ae, icp.gov.ae and tax.gov.ae.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Saved data could not be read or came from an incompatible version. Default values are active.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset storage</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Calculator sections" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" aria-selected="true" aria-controls="panelResult" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button id="tabBtnInput" type="button" role="tab" aria-selected="false" aria-controls="panelInput" tabindex="-1" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button id="tabBtnDetail" type="button" role="tab" aria-selected="false" aria-controls="panelDetail" tabindex="-1" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <div class="result-col">
+        <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabelOut" class="label" data-text="heroLabel">Total Government Import Charges (2026)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Duty Exempt · 5% VAT Applies</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroTotalOut" dir="ltr">AED 50.00</output>
+            <span id="heroSubOut" class="sub-metric num" dir="ltr">Duty AED 0.00 + VAT AED 50.00 + Fees AED 0.00 · Landed AED 1,050.00</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barCifLabel">CIF Value (AED)</span>
+              <div class="bar-track"><span id="barCifFill" class="bar-fill is-info"></span></div>
+              <strong id="barCifVal" class="bar-val num" dir="ltr">AED 1,000.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barDutyLabel">Customs Duty</span>
+              <div class="bar-track"><span id="barDutyFill" class="bar-fill"></span></div>
+              <strong id="barDutyVal" class="bar-val num" dir="ltr">AED 0.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barVatLabel">Import VAT (5%)</span>
+              <div class="bar-track"><span id="barVatFill" class="bar-fill is-warn"></span></div>
+              <strong id="barVatVal" class="bar-val num accent-text" dir="ltr">AED 50.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLandedLabel">Landed Cost</span>
+              <div class="bar-track"><span id="barLandedFill" class="bar-fill is-winner"></span></div>
+              <strong id="barLandedVal" class="bar-val num" dir="ltr">AED 1,050.00</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiDutyLabel">Customs Duty</span>
+              <strong id="dutyOut" class="num" dir="ltr">AED 0.00</strong>
+              <small id="dutySub" class="cell-sub num" dir="ltr">Exempt (CIF ≤ AED 1,000.00)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiVatLabel">UAE Import VAT (5%)</span>
+              <strong id="vatOut" class="num accent-text" dir="ltr">AED 50.00</strong>
+              <small id="vatSub" class="cell-sub num" dir="ltr">5% on AED 1,000.00</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiFeesLabel">Statutory Customs Fees</span>
+              <strong id="feesOut" class="num" dir="ltr">AED 0.00</strong>
+              <small id="feesSub" class="cell-sub num" dir="ltr">Notice 05/2022 Art. 5 (≤ 3k)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiLandedLabel">Total Landed Cost</span>
+              <strong id="landedOut" class="num accent-text" dir="ltr">AED 1,050.00</strong>
+              <small id="landedSub" class="cell-sub num" dir="ltr">Eff. govt: 5.00% of CIF</small>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy summary</button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+            <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+            <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+            <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+          </div>
+        </section>
+
+        <section id="panelDetail" class="card detail-card" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">UAE 2026 Customs, VAT &amp; Fee Breakdown</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowCifLabel">Customs Value (CIF in AED)</td>
+                <td id="rowCifOut" class="num" dir="ltr">AED 1,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowThresholdLabel">Active De Minimis Threshold</td>
+                <td id="rowThresholdOut" class="num" dir="ltr">AED 1,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseLabel">Import VAT Base (CIF + Duty)</td>
+                <td id="rowVatBaseOut" class="num" dir="ltr">AED 1,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowDeclFeeLabel">Declaration / Courier Service Fee</td>
+                <td id="rowDeclFeeOut" class="num" dir="ltr">AED 0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowKiFeeLabel">Dubai Knowledge &amp; Innovation Dirham</td>
+                <td id="rowKiFeeOut" class="num" dir="ltr">AED 0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowCarrierFeeLabel">Optional Private Courier Handling</td>
+                <td id="rowCarrierFeeOut" class="num" dir="ltr">AED 0.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </section>
+      </div>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Parcel Value, Tariff &amp; UAE Customs Fees</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="Scenario presets" data-aria-label="ariaPresets">
+          <button id="presetDeMinimisBtn" type="button" class="chip-btn is-active" data-text="presetDeMinimis">AED 1,000 Exempt</button>
+          <button id="presetDutiableBtn" type="button" class="chip-btn" data-text="presetDutiable">AED 2,000 (5%+5%)</button>
+          <button id="presetSmartphoneBtn" type="button" class="chip-btn" data-text="presetSmartphone">Smartphone 0%</button>
+          <button id="presetUsd300Btn" type="button" class="chip-btn" data-text="presetUsd300">USD 300 (3.6725)</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="currencyLabel">Input Currency</span>
+            <select id="inputCurrencyIn">
+              <option value="AED" data-text="currencyAedOpt">AED — UAE Dirham (د.إ)</option>
+              <option value="USD" data-text="currencyUsdOpt">USD — US Dollar (CBUAE peg 3.6725)</option>
+              <option value="CUSTOM" data-text="currencyCustomOpt">Custom Currency (enter FX to AED)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="fxRateLabel">FX Rate to AED (1 unit = AED)</span>
+            <input id="fxRateIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="3.6725">
+            <small class="field-hint" data-text="fxRateHint">Official CBUAE peg: 1 USD = 3.6725 AED. Ignored when currency is AED.</small>
+          </label>
+          <label class="field">
+            <span data-text="goodsValueLabel">Goods Value (FOB)</span>
+            <input id="goodsValueIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="900.00">
+          </label>
+          <label class="field">
+            <span data-text="freightLabel">International Freight / Shipping</span>
+            <input id="freightIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="100.00">
+          </label>
+          <label class="field">
+            <span data-text="insuranceLabel">Insurance</span>
+            <input id="insuranceIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="0.00">
+          </label>
+          <label class="field">
+            <span data-text="dutyRateLabel">Customs Duty Rate (%, 0–50%)</span>
+            <input id="dutyRateIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="5.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="regimeLabel">De Minimis Customs Duty Regime (2026)</span>
+            <select id="deMinimisRegimeIn">
+              <option value="current_1000" data-text="regimeCurrentOpt">AED 1,000 — Dubai E-Commerce (Notice 16/2026, eff. 2026-08-03)</option>
+              <option value="legacy_300" data-text="regimeLegacyOpt">AED 300 — Notice 05/2022 Courier / Pre-Aug 2026 E-Commerce</option>
+            </select>
+            <small class="field-hint" data-text="regimeHint">De minimis exempts Customs Duty ONLY. 5% UAE Import VAT still applies on low-value parcels.</small>
+          </label>
+          <label class="field span-2">
+            <span data-text="hsQuickLabel">HS Tariff Quick Preset (sets Duty %)</span>
+            <select id="hsQuickIn">
+              <option value="5.00" data-text="hsGeneralOpt">General Goods / Apparel / Electronics — 5%</option>
+              <option value="0.00_phone" data-text="hsSmartphoneOpt">Smartphones (HS 851713000000) — 0% Duty</option>
+              <option value="0.00_books" data-text="hsBooksOpt">Printed Books &amp; Dictionaries (Ch. 49) — 0% Duty</option>
+              <option value="0.00_gcc" data-text="hsGccOriginOpt">GCC-Origin Goods (with valid CoO) — 0% Duty</option>
+              <option value="custom" data-text="hsCustomOpt">Custom Duty Rate (manual %)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="feesSectionTitle">UAE Customs Fees &amp; Optional Courier Handling</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="feeModeLabel">Statutory Customs Service Fee Schedule</span>
+              <select id="declarationFeeModeIn">
+                <option value="dubai_courier_n05" data-text="feeN05Opt">Dubai Courier Tiered (Notice 05/2022 Art. 5, ≤70 kg: ≤3k AED 0 / ≤15k AED 10 per service)</option>
+                <option value="none" data-text="feeNoneOpt">None — Pure Duty &amp; VAT Estimate (AED 0)</option>
+                <option value="postal_parcel" data-text="feePostalOpt">Postal Parcel Declaration (Cabinet Res. 45/2009 — AED 30)</option>
+                <option value="courier_dutiable" data-text="feeCourierDutOpt">Courier Dutiable Declaration (Cabinet Res. 45/2009 — AED 40)</option>
+                <option value="courier_exempt" data-text="feeCourierExOpt">Courier Exempt Declaration (Cabinet Res. 45/2009 — AED 50)</option>
+                <option value="standard_import" data-text="feeStdImportOpt">Standard Import Declaration (Cabinet Res. 45/2009 — AED 70)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="dubaiKiLabel">Port of Entry (Dubai Knowledge &amp; Innovation Dirham)</span>
+              <select id="applyDubaiKiFeeIn">
+                <option value="1" data-text="dubaiKiYesOpt">Dubai Customs (+AED 20 K&amp;I when statutory fee ≥ AED 50)</option>
+                <option value="0" data-text="dubaiKiNoOpt">Other Emirate / Non-Dubai (AED 0 K&amp;I surcharge)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="carrierFeeLabel">Optional Private Courier Handling Fee (AED)</span>
+              <input id="carrierHandlingIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="0.00">
+              <small class="field-hint" data-text="carrierFeeHint">Private disbursement/brokerage fee (DHL/FedEx/Aramex); shown separately from government charges.</small>
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Help, Official Sources &amp; Local Storage</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Save inputs in this browser</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+      </div>
+      <h3 data-text="sourcesTitle">Official 2026 UAE Primary Sources</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">Updates &amp; Offline Copy</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Check for update</button>
+      <p data-text="browserUpdates">This web app caches updates automatically for offline use.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="ae-customs-import-offline.html" data-text="offlineLink">Download offline HTML</a>
+      <p data-text="downloadHelp">Single-file offline copy with SHA-256 CSP (no internet needed).</p>
+      <details id="versions" class="versions-box">
+        <summary data-text="pastVersionsSummary">Past versions</summary>
+        <p id="versionNotice" hidden></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/" hidden>All versions</a>
+      </details>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ae-customs-import" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Undo</button>
+  </div>
+</body>
+</html>

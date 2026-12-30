@@ -1,0 +1,1737 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ae-customs-import",
+  "cases": [
+    {
+      "id": "ae-01-deminimis-1000-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 1: Dubai Customs Notice No. 16/2026 (eff. 2026-08-03) & Federal Decree-Law No. 8 of 2017 Art. 3, 35(1)"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "900.00",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "100000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "100000",
+        "importVatFils": "5000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5000",
+        "totalLandedCostFils": "105000",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-02-cliff-1000-01",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 2: Dubai Customs Notice No. 16/2026 1-fils cliff above AED 1,000.00; full CIF dutiable + cascading 5% VAT"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "900.01",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "100001",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "5000",
+        "vatBaseFils": "105001",
+        "importVatFils": "5250",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "10250",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "10250",
+        "totalLandedCostFils": "110251",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-03-standard-10000-cascade",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 3: GCC Common Customs Tariff 5% + Federal Decree-Law No. 8 of 2017 Art. 35(1) 5% VAT = 10.25% effective"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "9500.00",
+        "freight": "400.00",
+        "insurance": "100.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1000000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "50000",
+        "vatBaseFils": "1050000",
+        "importVatFils": "52500",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "102500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "102500",
+        "totalLandedCostFils": "1102500",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-04-legacy-300-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 4: Dubai Customs Notice No. 05/2022 Art. 2 & pre-Aug 2026 Notice 15/2021 AED 300.00 inclusive boundary"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "250.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "legacy_300",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "30000",
+        "thresholdFils": "30000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "30000",
+        "importVatFils": "1500",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "1500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "1500",
+        "totalLandedCostFils": "31500",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-05-legacy-300-01-cliff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 5: Dubai Customs Notice No. 05/2022 Art. 2 AED 300.01 cliff; full CIF dutiable + 5% VAT"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "250.01",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "legacy_300",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "30001",
+        "thresholdFils": "30000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "1500",
+        "vatBaseFils": "31501",
+        "importVatFils": "1575",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "3075",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "3075",
+        "totalLandedCostFils": "33076",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-06-smartphone-0pct-duty",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 6: Dubai Customs Integrated Tariff HS 851713000000 Smartphones = 0% duty; 5% Import VAT still applies"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "1800.00",
+        "freight": "200.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "0.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "200000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "0",
+        "vatBaseFils": "200000",
+        "importVatFils": "10000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "10000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "10000",
+        "totalLandedCostFils": "210000",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-07-usd-300-peg-36725",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 7: CBUAE USD/AED peg 3.6725: USD 300.00 = AED 1,101.75 > AED 1,000.00"
+      ],
+      "input": {
+        "inputCurrency": "USD",
+        "fxRate": "3.6725",
+        "goodsValue": "250.00",
+        "freight": "45.00",
+        "insurance": "5.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "110175",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "5509",
+        "vatBaseFils": "115684",
+        "importVatFils": "5784",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "11293",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "11293",
+        "totalLandedCostFils": "121468",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-08-usd-272-29-below-1000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 8: CBUAE USD peg 3.6725 boundary below AED 1,000: USD 272.29 = AED 999.99 duty-exempt"
+      ],
+      "input": {
+        "inputCurrency": "USD",
+        "fxRate": "3.6725",
+        "goodsValue": "250.00",
+        "freight": "22.29",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "99999",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "99999",
+        "importVatFils": "5000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5000",
+        "totalLandedCostFils": "104999",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-09-usd-272-30-above-1000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 9: CBUAE USD peg 3.6725 boundary above AED 1,000: USD 272.30 = AED 1,000.02 dutiable"
+      ],
+      "input": {
+        "inputCurrency": "USD",
+        "fxRate": "3.6725",
+        "goodsValue": "250.00",
+        "freight": "22.30",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "100002",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "5000",
+        "vatBaseFils": "105002",
+        "importVatFils": "5250",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "10250",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "10250",
+        "totalLandedCostFils": "110252",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-10-n05-2000-zero-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 10: Dubai Customs Notice No. 05/2022 Art. 5: CIF AED 2,000.00 <= 3,000.00 -> AED 0 courier fee"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "1900.00",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "200000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "10000",
+        "vatBaseFils": "210000",
+        "importVatFils": "10500",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "20500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "20500",
+        "totalLandedCostFils": "220500",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-11-n05-800-exempt-zero-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 11: Dubai Customs Notice No. 05/2022 Art. 5 + Notice 16/2026: CIF AED 800.00 -> Duty 0, Fee 0, VAT 40.00"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "750.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "80000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "80000",
+        "importVatFils": "4000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "4000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "4000",
+        "totalLandedCostFils": "84000",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-12-n05-3000-exact-zero-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 12: Dubai Customs Notice No. 05/2022 Art. 5 exact boundary AED 3,000.00 -> AED 0 fee"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "2800.00",
+        "freight": "200.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "300000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "15000",
+        "vatBaseFils": "315000",
+        "importVatFils": "15750",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "30750",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "30750",
+        "totalLandedCostFils": "330750",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-13-n05-3000-01-aed10-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 13: Dubai Customs Notice No. 05/2022 Art. 5 exact boundary AED 3,000.01 -> AED 10.00 fee, AED 0 K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "2800.01",
+        "freight": "200.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "300001",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "15000",
+        "vatBaseFils": "315001",
+        "importVatFils": "15750",
+        "declarationBaseFeeFils": "1000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "1000",
+        "totalGovernmentChargesFils": "31750",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "31750",
+        "totalLandedCostFils": "331751",
+        "effectiveGovRateBps": "1058"
+      }
+    },
+    {
+      "id": "ae-14-n05-15000-exact-aed10-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 14: Dubai Customs Notice No. 05/2022 Art. 5 exact boundary AED 15,000.00 -> AED 10.00 fee, AED 0 K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "14500.00",
+        "freight": "500.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1500000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "75000",
+        "vatBaseFils": "1575000",
+        "importVatFils": "78750",
+        "declarationBaseFeeFils": "1000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "1000",
+        "totalGovernmentChargesFils": "154750",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "154750",
+        "totalLandedCostFils": "1654750",
+        "effectiveGovRateBps": "1032"
+      }
+    },
+    {
+      "id": "ae-15-n05-15000-01-dutiable-aed40",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 15: Dubai Customs Notice No. 05/2022 Art. 5 > AED 15,000.00 dutiable -> Cabinet Res. 45/2009 AED 40.00, AED 0 K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "14500.01",
+        "freight": "500.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1500001",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "75000",
+        "vatBaseFils": "1575001",
+        "importVatFils": "78750",
+        "declarationBaseFeeFils": "4000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "4000",
+        "totalGovernmentChargesFils": "157750",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "157750",
+        "totalLandedCostFils": "1657751",
+        "effectiveGovRateBps": "1052"
+      }
+    },
+    {
+      "id": "ae-16-cab45-courier-exempt-ki-70",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 16: Cabinet Res. 45/2009 courier_exempt AED 50.00 >= AED 50.00 + Dubai Law 1 & 2/2018 AED 20 K&I = AED 70.00"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "750.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "courier_exempt",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "80000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "80000",
+        "importVatFils": "4000",
+        "declarationBaseFeeFils": "5000",
+        "knowledgeInnovationFeeFils": "2000",
+        "totalStatutoryFeesFils": "7000",
+        "totalGovernmentChargesFils": "11000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "11000",
+        "totalLandedCostFils": "91000",
+        "effectiveGovRateBps": "1375"
+      }
+    },
+    {
+      "id": "ae-17-standard-import-ki-plus-carrier",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 17: Cabinet Res. 45/2009 standard_import AED 70 + AED 20 Dubai K&I + AED 65.00 private courier handling"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "4500.00",
+        "freight": "400.00",
+        "insurance": "100.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "standard_import",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "65.00"
+      },
+      "expected": {
+        "cifFils": "500000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "25000",
+        "vatBaseFils": "525000",
+        "importVatFils": "26250",
+        "declarationBaseFeeFils": "7000",
+        "knowledgeInnovationFeeFils": "2000",
+        "totalStatutoryFeesFils": "9000",
+        "totalGovernmentChargesFils": "60250",
+        "totalCarrierFeesFils": "6500",
+        "totalImportChargesFils": "66750",
+        "totalLandedCostFils": "566750",
+        "effectiveGovRateBps": "1205"
+      }
+    },
+    {
+      "id": "ae-18-half-fils-midpoint-postal-30",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 18: Exact half-fils midpoint rounding (61.705 -> 61.71) + Cabinet Res. 45/2009 postal_parcel AED 30.00 (< AED 50 -> AED 0 K&I)"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "1234.10",
+        "freight": "0.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "postal_parcel",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "123410",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "6171",
+        "vatBaseFils": "129581",
+        "importVatFils": "6479",
+        "declarationBaseFeeFils": "3000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "3000",
+        "totalGovernmentChargesFils": "15650",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "15650",
+        "totalLandedCostFils": "139060",
+        "effectiveGovRateBps": "1268"
+      }
+    },
+    {
+      "id": "ae-19-deminimis-999-99",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 19: Notice 16/2026 1-fils below AED 1,000.00: AED 999.99 duty-exempt, 5% VAT rounds half-up to AED 50.00"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "899.99",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "99999",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "99999",
+        "importVatFils": "5000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5000",
+        "totalLandedCostFils": "104999",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-20-legacy-299-99",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 20: Notice 05/2022 1-fils below AED 300.00: AED 299.99 duty-exempt, 5% VAT AED 15.00"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "249.99",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "legacy_300",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "29999",
+        "thresholdFils": "30000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "29999",
+        "importVatFils": "1500",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "1500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "1500",
+        "totalLandedCostFils": "31499",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-21-n05-15000-01-exempt-ki-70",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 21: Notice 05/2022 Art. 5 > AED 15,000.00 with 0% smartphone duty -> exempt prescribed AED 50 + AED 20 Dubai K&I = AED 70"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "14500.01",
+        "freight": "500.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "0.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1500001",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "0",
+        "vatBaseFils": "1500001",
+        "importVatFils": "75000",
+        "declarationBaseFeeFils": "5000",
+        "knowledgeInnovationFeeFils": "2000",
+        "totalStatutoryFeesFils": "7000",
+        "totalGovernmentChargesFils": "82000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "82000",
+        "totalLandedCostFils": "1582001",
+        "effectiveGovRateBps": "547"
+      }
+    },
+    {
+      "id": "ae-22-n05-15000-01-exempt-nondubai-50",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 22: Notice 05/2022 Art. 5 > AED 15,000.00 exempt with Dubai K&I disabled -> AED 50.00 fee, AED 0 K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "14500.01",
+        "freight": "500.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "0.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1500001",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "0",
+        "vatBaseFils": "1500001",
+        "importVatFils": "75000",
+        "declarationBaseFeeFils": "5000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "5000",
+        "totalGovernmentChargesFils": "80000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "80000",
+        "totalLandedCostFils": "1580001",
+        "effectiveGovRateBps": "533"
+      }
+    },
+    {
+      "id": "ae-23-cab45-courier-dutiable-40-noki",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 23: Cabinet Res. 45/2009 courier_dutiable AED 40.00 < AED 50.00 -> AED 0 Dubai K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "1900.00",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "courier_dutiable",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "200000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "10000",
+        "vatBaseFils": "210000",
+        "importVatFils": "10500",
+        "declarationBaseFeeFils": "4000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "4000",
+        "totalGovernmentChargesFils": "24500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "24500",
+        "totalLandedCostFils": "224500",
+        "effectiveGovRateBps": "1225"
+      }
+    },
+    {
+      "id": "ae-24-standard-import-nondubai-70",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 24: Cabinet Res. 45/2009 standard_import AED 70.00 in non-Dubai emirate (applyDubaiKiFee = 0) -> AED 0 K&I"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "4500.00",
+        "freight": "400.00",
+        "insurance": "100.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "standard_import",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "500000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "25000",
+        "vatBaseFils": "525000",
+        "importVatFils": "26250",
+        "declarationBaseFeeFils": "7000",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "7000",
+        "totalGovernmentChargesFils": "58250",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "58250",
+        "totalLandedCostFils": "558250",
+        "effectiveGovRateBps": "1165"
+      }
+    },
+    {
+      "id": "ae-25-custom-duty-12-5pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 25: Custom HS tariff 12.50% duty + cascading 5% Import VAT"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "3800.00",
+        "freight": "200.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "12.50",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "400000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "50000",
+        "vatBaseFils": "450000",
+        "importVatFils": "22500",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "72500",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "72500",
+        "totalLandedCostFils": "472500",
+        "effectiveGovRateBps": "1813"
+      }
+    },
+    {
+      "id": "ae-26-custom-duty-50pct-max",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 26: Maximum custom duty rate 50.00% + cascading 5% Import VAT"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "1900.00",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "50.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "200000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "100000",
+        "vatBaseFils": "300000",
+        "importVatFils": "15000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "115000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "115000",
+        "totalLandedCostFils": "315000",
+        "effectiveGovRateBps": "5750"
+      }
+    },
+    {
+      "id": "ae-27-custom-fx-4-0000-dutiable",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 27: Custom FX rate 4.0000 (e.g. EUR): 300.00 * 4.0000 = AED 1,200.00 dutiable"
+      ],
+      "input": {
+        "inputCurrency": "CUSTOM",
+        "fxRate": "4.0000",
+        "goodsValue": "250.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "120000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "6000",
+        "vatBaseFils": "126000",
+        "importVatFils": "6300",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "12300",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "12300",
+        "totalLandedCostFils": "132300",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-28-custom-fx-4-0000-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 28: Custom FX rate 4.0000 exact boundary: 250.00 * 4.0000 = AED 1,000.00 duty-exempt"
+      ],
+      "input": {
+        "inputCurrency": "CUSTOM",
+        "fxRate": "4.0000",
+        "goodsValue": "200.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "100000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "100000",
+        "importVatFils": "5000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5000",
+        "totalLandedCostFils": "105000",
+        "effectiveGovRateBps": "500"
+      }
+    },
+    {
+      "id": "ae-29-min-parcel-0-01",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 29: Minimum parcel goodsValue AED 0.01 -> CIF AED 0.01, Duty 0, VAT 0"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "0.01",
+        "freight": "0.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "1",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "1",
+        "importVatFils": "0",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "0",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "0",
+        "totalLandedCostFils": "1",
+        "effectiveGovRateBps": "0"
+      }
+    },
+    {
+      "id": "ae-30-vat-half-fils-0-10",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-08-15",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 30: Half-fils VAT midpoint rounding: AED 0.10 * 5% = 0.005 -> AED 0.01"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "0.10",
+        "freight": "0.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "none",
+        "applyDubaiKiFee": "0",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "10",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "10",
+        "importVatFils": "1",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "1",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "1",
+        "totalLandedCostFils": "11",
+        "effectiveGovRateBps": "1000"
+      }
+    },
+    {
+      "id": "ae-31-jan1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 31: Active 2026 law window start (2026-01-01) under legacy_300 & Notice 05/2022 Art. 5"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "450.00",
+        "freight": "50.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "legacy_300",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "50000",
+        "thresholdFils": "30000",
+        "isDutyExemptByDeMinimis": false,
+        "customsDutyFils": "2500",
+        "vatBaseFils": "52500",
+        "importVatFils": "2625",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5125",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5125",
+        "totalLandedCostFils": "55125",
+        "effectiveGovRateBps": "1025"
+      }
+    },
+    {
+      "id": "ae-32-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ae-customs-import-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "AE-FD15-2022",
+        "AE-CR119-2024",
+        "AE-FDL8-2017-ART35",
+        "AE-DCN16-2026",
+        "AE-DCN05-2022",
+        "AE-CR45-2009",
+        "AE-DL1-2-2018"
+      ],
+      "derivation": [
+        "Oracle 32: Active 2026 law window end (2026-12-31) under Notice 16/2026 AED 1,000 de minimis"
+      ],
+      "input": {
+        "inputCurrency": "AED",
+        "fxRate": "3.6725",
+        "goodsValue": "900.00",
+        "freight": "100.00",
+        "insurance": "0.00",
+        "deMinimisRegime": "current_1000",
+        "dutyRatePct": "5.00",
+        "declarationFeeMode": "dubai_courier_n05",
+        "applyDubaiKiFee": "1",
+        "carrierHandlingAed": "0.00"
+      },
+      "expected": {
+        "cifFils": "100000",
+        "thresholdFils": "100000",
+        "isDutyExemptByDeMinimis": true,
+        "customsDutyFils": "0",
+        "vatBaseFils": "100000",
+        "importVatFils": "5000",
+        "declarationBaseFeeFils": "0",
+        "knowledgeInnovationFeeFils": "0",
+        "totalStatutoryFeesFils": "0",
+        "totalGovernmentChargesFils": "5000",
+        "totalCarrierFeesFils": "0",
+        "totalImportChargesFils": "5000",
+        "totalLandedCostFils": "105000",
+        "effectiveGovRateBps": "500"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "extra": [
+        [
+          "300.00",
+          30000
+        ],
+        [
+          "1000.00",
+          100000
+        ],
+        [
+          "1000.01",
+          100001
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "AE-CUSTOMS-AMOUNT: Strict AED fils parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+    },
+    "fields": {
+      "goodsValueField": {
+        "field": "goodsValue",
+        "outputId": "cifFils",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "900.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ]
+        ],
+        "basis": "Goods value 0.01..5,000,000.00 (ungrouped, non-negative)"
+      },
+      "freightField": {
+        "field": "freight",
+        "outputId": "cifFils",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "100.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "International freight 0.00..500,000.00"
+      },
+      "insuranceField": {
+        "field": "insurance",
+        "outputId": "cifFils",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "0.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.50",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Insurance 0.00..500,000.00"
+      },
+      "dutyRateField": {
+        "field": "dutyRatePct",
+        "outputId": "customsDutyFils",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "5.00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50.01",
+            null
+          ]
+        ],
+        "basis": "Ad valorem Customs Duty rate 0.00%..50.00% (non-excise goods)"
+      },
+      "carrierHandlingField": {
+        "field": "carrierHandlingAed",
+        "outputId": "totalCarrierFeesFils",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "65.00",
+          6500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ]
+        ],
+        "basis": "Optional private courier handling fee 0.00..50,000.00 AED"
+      }
+    },
+    "boundaries": {
+      "deMinimis1000Boundary": {
+        "field": "goodsValue",
+        "outputId": "customsDutyFils",
+        "evaluationDate": "2026-08-15",
+        "before": [
+          "899.99",
+          0
+        ],
+        "at": [
+          "900.00",
+          0
+        ],
+        "after": [
+          "900.01",
+          5000
+        ],
+        "basis": "Dubai Customs Notice No. 16/2026 (eff. 2026-08-03) AED 1,000.00 CIF inclusive de minimis cliff (goods + 100.00 freight)"
+      },
+      "n05Tier1FeeBoundary": {
+        "field": "goodsValue",
+        "outputId": "declarationBaseFeeFils",
+        "evaluationDate": "2026-08-15",
+        "before": [
+          "2899.99",
+          0
+        ],
+        "at": [
+          "2900.00",
+          0
+        ],
+        "after": [
+          "2900.01",
+          1000
+        ],
+        "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 3,000.00 courier service fee tier boundary (<= 3,000 = AED 0; > 3,000 = AED 10)"
+      },
+      "n05Tier2FeeBoundary": {
+        "field": "goodsValue",
+        "outputId": "declarationBaseFeeFils",
+        "evaluationDate": "2026-08-15",
+        "before": [
+          "14899.99",
+          1000
+        ],
+        "at": [
+          "14900.00",
+          1000
+        ],
+        "after": [
+          "14900.01",
+          4000
+        ],
+        "basis": "Dubai Customs Notice No. 05/2022 Art. 5 AED 15,000.00 courier service fee tier boundary (<= 15,000 = AED 10; > 15,000 dutiable = AED 40)"
+      }
+    }
+  }
+}
