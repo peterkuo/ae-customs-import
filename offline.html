@@ -10,7 +10,7 @@
   <meta property="og:title" content="UAE Customs Duty &amp; 5% VAT Calculator (2026)">
   <meta property="og:description" content="Exact BigInt fils calculator for UAE 2026 personal parcels &amp; e-commerce: AED 1,000 Notice 16/2026 / AED 300 Notice 05/2022 de minimis, 5% GCC tariff, 0% smartphones, 5% UAE Import VAT on CIF + Duty, Dubai courier fee tiers &amp; K&amp;I Dirham.">
   <title>UAE Customs Duty &amp; 5% VAT (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-oXbzMd2W23NiFrXBuBA+jvhbEVvkvjju4BRN4zauK7s=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-IKUOsNalDG+ZMBWdJk943jCcho8mMLWJfE+s8Bgdy0E=' 'sha256-8S96bBmFOxCnUyc+feHJQG+90GBZhf0CI2nGtsGu/kc=' 'sha256-LFb9FoxwD5+b3gyvLcNqItk1j758wsvLB/+KURg7C14='; style-src 'sha256-zD0hclnpWcGY4Z+hvBWrJVFEqGw06KbbniCFUcava/s='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-oXbzMd2W23NiFrXBuBA+jvhbEVvkvjju4BRN4zauK7s=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-IKUOsNalDG+ZMBWdJk943jCcho8mMLWJfE+s8Bgdy0E=' 'sha256-8S96bBmFOxCnUyc+feHJQG+90GBZhf0CI2nGtsGu/kc=' 'sha256-LFb9FoxwD5+b3gyvLcNqItk1j758wsvLB/+KURg7C14='; style-src 'sha256-gwtbqaGS+jX3q4oF985GMAnzj/PlC37XSCl2gXEmi3E='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -613,6 +613,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .field.span-2 { grid-column: span 1; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   main { width: 100%; max-width: none; }
@@ -918,7 +939,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Undo</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
