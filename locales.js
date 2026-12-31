@@ -120,7 +120,8 @@ const messages = {
     errInvalidHash: 'Shared scenario link is invalid. Edit any field or click Reset to continue.',
     errCorruptStorage: 'Saved browser data is corrupted. Click Reset storage to recover.',
     errOutOfWindow: 'Current date is outside the verified 2026 UAE law window (2026-01-01 to 2026-12-31).',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   },
   ar: {
     appTitle: 'جمارك الإمارات وضريبة القيمة المضافة 5%',
@@ -241,7 +242,8 @@ const messages = {
     errInvalidHash: 'رابط السيناريو المشترك غير صالح. عدّل أي حقل أو اضغط إعادة ضبط للمتابعة.',
     errCorruptStorage: 'البيانات المحفوظة تالفة. اضغط إعادة ضبط التخزين للاستعادة.',
     errOutOfWindow: 'التاريخ الحالي خارج نافذة قانون الإمارات 2026 المعتمدة (2026-01-01 إلى 2026-12-31).',
-    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا."
+    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    shareApp: "شارك هذا التطبيق"
   }
 };
 
